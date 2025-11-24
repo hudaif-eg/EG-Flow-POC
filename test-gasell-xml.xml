@@ -1,0 +1,318 @@
+<customers>
+<zavann_information>
+<organization_system_name>Zavann AB</organization_system_name>
+<phone>+46 10 19 55 099</phone>
+<legal_name/>
+<organization_name>EG Software Sweden AB</organization_name>
+<postal_address>Sankt Göransgatan 63</postal_address>
+<box_address/>
+<zip_code_city>11238 Stockholm</zip_code_city>
+<visiting_address>Sankt Göransgatan 63</visiting_address>
+<visiting_zip_code_city>11238 Stockholm</visiting_zip_code_city>
+<email>support@zavann.se</email>
+<organization_number>556751-5514</organization_number>
+<organization_website>www.zavann.se</organization_website>
+<phone_hours>mån-fre 08-16</phone_hours>
+</zavann_information>
+<general_data>
+<create_date>2025-11-06</create_date>
+<create_time>07:57</create_time>
+<create_month>november</create_month>
+<create_year>2025</create_year>
+<create_day>6</create_day>
+<template_category_id>7100</template_category_id>
+</general_data>
+<standard_templates_settings>
+<logotype>telinet-logo.jpg</logotype>
+<logo_height>40px</logo_height>
+<font>Arial</font>
+<font_size>10pt</font_size>
+<font_color>#000000</font_color>
+<text_box_color/>
+<text_box_border_color/>
+<footer_border_color/>
+<header_color/>
+<logo_position>left</logo_position>
+<header_border_color/>
+<footer_color/>
+</standard_templates_settings>
+<customer>
+<first_page_sequnce_number>0</first_page_sequnce_number>
+<is_password_set>0</is_password_set>
+<phone_numbers>09193538799, 02016385029, 03393784832</phone_numbers>
+<soc_id_shorten>020624-XXXX</soc_id_shorten>
+<organization_name>Telinet Energi AB</organization_name>
+<organization_legally_name>Telinet Energi AB</organization_legally_name>
+<organization_phone_hours>Mån-tors: 08-17, Fre: 09-17</organization_phone_hours>
+<organization_phone>0771-456 150</organization_phone>
+<master_organization_phone>0771-456 150</master_organization_phone>
+<organization_care_of_address/>
+<organization_address>Oxenstiernsgatan 15 A</organization_address>
+<organization_zip_code_city>115 27 Stockholm</organization_zip_code_city>
+<organization_image>telinet-logo.jpg</organization_image>
+<social_id_for_digital_registration>020624-2380</social_id_for_digital_registration>
+<organization_email>kundservice@telinet.se</organization_email>
+<organization_postgiro/>
+<organization_bankgiro>168-6039</organization_bankgiro>
+<organization_bankgiro_ocr>168-6039</organization_bankgiro_ocr>
+<organization_number>556766-5053</organization_number>
+<organization_account_number/>
+<organization_website>www.telinet.se</organization_website>
+<organization_border_city/>
+<public_mail_link>https://localhost:8445/ext/main/message/view/id/1/code/da5559c5509af3032109c6a1c7337dfc699efebf</public_mail_link>
+<organization_box_address/>
+<backgroundColor>#E6E7EC</backgroundColor>
+<headerBackgroundColor>#FFFFFF</headerBackgroundColor>
+<paymentButtonColor>#2dc0d0</paymentButtonColor>
+<linkColor>#0645AD</linkColor>
+<customer_id>6</customer_id>
+<first_name>Medeni</first_name>
+<last_name>Schröder</last_name>
+<company_name/>
+<soc_id_reduced>020624-XXXX</soc_id_reduced>
+<soc_id>020624-2380</soc_id>
+<email>muntaser.af@zavann.net</email>
+<organization_sys_name>TELINET</organization_sys_name>
+<organization_id>5</organization_id>
+<care_of/>
+<customer_address>Strandbo 63B</customer_address>
+<address>Båtberget 145T</address>
+<street_number/>
+<customer_zip_code>352 58</customer_zip_code>
+<zip_code>423 46</zip_code>
+<customer_city>VÄXJÖ</customer_city>
+<city>TORSLANDA</city>
+<country>Sweden</country>
+<day_phone>09193538799</day_phone>
+<home_phone>02016385029</home_phone>
+<cell_phone>03393784832</cell_phone>
+<create_date>2025-11-06 07:56:15.467</create_date>
+<passwd/>
+<signup_date>2025-11-06 07:56:15.467</signup_date>
+<contract_source_id>101</contract_source_id>
+<agent_name/>
+<agent_id/>
+<supplier_cancellation_notice/>
+<additional_message/>
+<has_postal_dispatch>0</has_postal_dispatch>
+<quick_login_code>87f60025dc9152d4ee500c18598215b0abfb28d6</quick_login_code>
+<reset_password_link>https://shorturl.localhost:8445/3qPASqrB</reset_password_link>
+<internal_id>Ng..</internal_id>
+<customer_type_id>1</customer_type_id>
+<is_company>0</is_company>
+<show_excl_vat>0</show_excl_vat>
+<site>
+<standard_templates_settings>
+<logotype>telinet-logo.jpg</logotype>
+<logo_height>40px</logo_height>
+<font>Arial</font>
+<font_size>10pt</font_size>
+<font_color>#000000</font_color>
+<text_box_color/>
+<text_box_border_color/>
+<footer_border_color/>
+<header_color/>
+<logo_position>left</logo_position>
+<header_border_color/>
+<footer_color/>
+</standard_templates_settings>
+<site_id>9</site_id>
+<campaign_code/>
+<ip_address/>
+<object_id>735999756427205424</object_id>
+<serial_id/>
+<consumption>5 000</consumption>
+<address>Strandbo 63B</address>
+<street_number/>
+<zip_code>352 58</zip_code>
+<city>VÄXJÖ</city>
+<payment_type>Bank giro service</payment_type>
+<electricity_supplier/>
+<cancellation_date/>
+<create_date>2025-11-06 07:56:15.467</create_date>
+<delivery_start_date>2024-01-01 00:00:00</delivery_start_date>
+<latest_reading>11000</latest_reading>
+<latest_reading_date>2025-11-01 00:00:00</latest_reading_date>
+<current_state>Delivery in progress</current_state>
+<current_state_reason/>
+<is_site_complete>1</is_site_complete>
+<counter_poa_cancellation_expire/>
+<poa_process_id>1</poa_process_id>
+<poa_process_option_id>0</poa_process_option_id>
+<site_group_sites_object_id/>
+<site_group_ep_group_description/>
+<site_group_ep_group_valid_to/>
+<has_energy_account>0</has_energy_account>
+<ea_attribute_terms_annual_cost_letter/>
+<ea_attribute_terms_annual_cost_mail/>
+<ea_yearly_amount/>
+<ea_yearly_amount_month/>
+<ea_first_invoiced_month/>
+<ea_end_date/>
+<energy_account_start_date/>
+<ea_attribute_monthly_fee/>
+<contract_start_date_after_start_date_ea_account/>
+<num_of_ea_yearly_amounts>0</num_of_ea_yearly_amounts>
+<consumption_as_int>5000</consumption_as_int>
+<has_received_registration_confirmation>0</has_received_registration_confirmation>
+<net_owner_name>Växjö Energi Elnät AB</net_owner_name>
+<net_owner_name_abbr/>
+<electricity_area_id>4</electricity_area_id>
+<electricity_area_name>SE4</electricity_area_name>
+<invoice_presentation_id>3</invoice_presentation_id>
+<net_area_name>VXO</net_area_name>
+<site_organization_id>5</site_organization_id>
+<site_organization_name>Telinet Energi AB</site_organization_name>
+<site_organization_full_name>Telinet Energi Försäljning AB</site_organization_full_name>
+<city_text>VÄxjÖ</city_text>
+<address_text>Strandbo 63b</address_text>
+<is_production_site>0</is_production_site>
+<power_of_attorney_url/>
+<digital_registration_signing_link/>
+<digital_registration_signing_link_short_url/>
+<has_ep_offer_subscription/>
+<contract>
+<contract_id>9</contract_id>
+<days_until_delivery_start_date>0</days_until_delivery_start_date>
+<num_day_pre_start_delay_price/>
+<is_web_invoice_possible_for_site>1</is_web_invoice_possible_for_site>
+<periodicity>3</periodicity>
+<transaction_type_id>1</transaction_type_id>
+<termination_type_id>0</termination_type_id>
+<sale_date>2023-11-01</sale_date>
+<campaign_name/>
+<campaign_id/>
+<campaign_code/>
+<binding_penalty_fee>0</binding_penalty_fee>
+<notice_penalty_fee>0</notice_penalty_fee>
+<total_penalty_fee>0</total_penalty_fee>
+<first_valid_termination_date_incl_notice_to_quit_period>2025-12-07</first_valid_termination_date_incl_notice_to_quit_period>
+<accessories_name/>
+<accessories_price/>
+<accessories_current_price/>
+<start_date>2024-01-01</start_date>
+<termination_date/>
+<current_supplier/>
+<con_start_type_id>1</con_start_type_id>
+<current_supplier_abbr/>
+<create_date>2025-11-06</create_date>
+<future_ep_group_transition_date>2025-01-01</future_ep_group_transition_date>
+<days_until_future_ep_group_transition>-309</days_until_future_ep_group_transition>
+<future_ep_product_id>15</future_ep_product_id>
+<future_ep_product_code>telinet_fixed</future_ep_product_code>
+<future_ep_product_name>Fast pris</future_ep_product_name>
+<future_ep_product_family_systemname>FAMILY_FIXED_PRICE</future_ep_product_family_systemname>
+<future_ep_group_id>1504</future_ep_group_id>
+<future_num_day_pre_start_delay_price/>
+<future_binding_end_date>2025-04-01</future_binding_end_date>
+<future_ep_group_description>Fast Pris Vintersäkra (1 dec - 1 mars)</future_ep_group_description>
+<future_ep_group_long_description>Fast pris som träder i kraft 1 dec till sista feb, för den som väljer aktivera vintersäkringen. Fast pris 3 månader något under ordinarie pris. Mån.avgift 19 kr. </future_ep_group_long_description>
+<future_ep_group_period_of_notice>1</future_ep_group_period_of_notice>
+<future_ep_group_period_of_notice_formated>1 months</future_ep_group_period_of_notice_formated>
+<future_ep_group_fixed_price>1</future_ep_group_fixed_price>
+<future_fee_by_kwh>3.65</future_fee_by_kwh>
+<future_ep_group_attribute_path_to_contract_terms_letter>https://www.telinet.se/avtalsvillkor/senaste/</future_ep_group_attribute_path_to_contract_terms_letter>
+<future_monthly_fee>19</future_monthly_fee>
+<future_monthly_excluding_vat>15.2</future_monthly_excluding_vat>
+<future_tax>0</future_tax>
+<future_certificate_price>0.00</future_certificate_price>
+<future_electric_price>102.60</future_electric_price>
+<future_vat>25.65</future_vat>
+<future_fixed_price>1</future_fixed_price>
+<future_mixed_price>0</future_mixed_price>
+<future_electric_price_incl_certificate>102.60</future_electric_price_incl_certificate>
+<future_supplement_price>0.00</future_supplement_price>
+<future_supplement_nordpool_price>0.00</future_supplement_nordpool_price>
+<future_supplement_svenska_kraftnat_price>0.00</future_supplement_svenska_kraftnat_price>
+<future_volume_cost_price>0.00</future_volume_cost_price>
+<future_supplement_power_reserve_price>0.00</future_supplement_power_reserve_price>
+<future_supplement_balance_responsibility_price>0.00</future_supplement_balance_responsibility_price>
+<future_supplement_guarantees_of_origin_price>0.00</future_supplement_guarantees_of_origin_price>
+<future_total_supplement_price>0</future_total_supplement_price>
+<future_ep_length>3</future_ep_length>
+<future_ep_length_formated>3 months</future_ep_length_formated>
+<future_future_ep_length>0</future_future_ep_length>
+<company_future_cmp_price_20000_kwh_without_tax>103.51</company_future_cmp_price_20000_kwh_without_tax>
+<company_future_cmp_price_5000_kwh_without_tax>106.25</company_future_cmp_price_5000_kwh_without_tax>
+<company_future_cmp_price_2000_kwh_without_tax>111.72</company_future_cmp_price_2000_kwh_without_tax>
+<future_cmp_price_20000_kwh_low_tax>129.39</future_cmp_price_20000_kwh_low_tax>
+<future_cmp_price_20000_kwh_normal_tax>129.39</future_cmp_price_20000_kwh_normal_tax>
+<future_cmp_price_5000_kwh_low_tax>132.81</future_cmp_price_5000_kwh_low_tax>
+<future_cmp_price_5000_kwh_normal_tax>132.81</future_cmp_price_5000_kwh_normal_tax>
+<future_cmp_price_2000_kwh_low_tax>139.65</future_cmp_price_2000_kwh_low_tax>
+<future_cmp_price_2000_kwh_normal_tax>139.65</future_cmp_price_2000_kwh_normal_tax>
+<future_cmp_price_20000_kwh_without_tax>129.39</future_cmp_price_20000_kwh_without_tax>
+<future_cmp_price_5000_kwh_without_tax>132.81</future_cmp_price_5000_kwh_without_tax>
+<future_cmp_price_2000_kwh_without_tax>139.65</future_cmp_price_2000_kwh_without_tax>
+<future_price_as_int>102.6</future_price_as_int>
+<future_ep_period_date_minus_one_day>2024-12-31</future_ep_period_date_minus_one_day>
+<future_total_price_by_kwh>128.25</future_total_price_by_kwh>
+<future_total_price_by_kwh_month>september</future_total_price_by_kwh_month>
+<ep_length>3</ep_length>
+<ep_product_id>15</ep_product_id>
+<ep_product_code>telinet_fixed</ep_product_code>
+<ep_product_family_systemname>FAMILY_FIXED_PRICE</ep_product_family_systemname>
+<ep_product_name>Fast pris</ep_product_name>
+<ep_group_id>1504</ep_group_id>
+<ep_group_description>Fast Pris Vintersäkra (1 dec - 1 mars)</ep_group_description>
+<ep_group_long_description>Fast pris som träder i kraft 1 dec till sista feb, för den som väljer aktivera vintersäkringen. Fast pris 3 månader något under ordinarie pris. Mån.avgift 19 kr. </ep_group_long_description>
+<ep_group_period_of_notice>1</ep_group_period_of_notice>
+<binding_end_date>2025-04-01</binding_end_date>
+<end_of_notice>2025-12-07</end_of_notice>
+<active_ep_group_transition_date>2025-01-01</active_ep_group_transition_date>
+<isBindingPeriodExistingWithNewEpGroup>0</isBindingPeriodExistingWithNewEpGroup>
+<ep_group_attribute_path_to_contract_terms>https://www.telinet.se/avtalsvillkor/</ep_group_attribute_path_to_contract_terms>
+<ep_group_attribute_path_to_contract_terms_letter>https://www.telinet.se/avtalsvillkor/senaste/</ep_group_attribute_path_to_contract_terms_letter>
+<ep_group_attribute_template_text/>
+<price_as_int>102.6</price_as_int>
+<current_price>102.6</current_price>
+<current_total_price>128.25</current_total_price>
+<current_active_total_price>128.25</current_active_total_price>
+<cmp_price_20000_kwh_without_tax>129.39</cmp_price_20000_kwh_without_tax>
+<cmp_price_5000_kwh_without_tax>132.81</cmp_price_5000_kwh_without_tax>
+<cmp_price_2000_kwh_without_tax>139.65</cmp_price_2000_kwh_without_tax>
+<company_cmp_price_20000_kwh_without_tax>103.51</company_cmp_price_20000_kwh_without_tax>
+<company_cmp_price_5000_kwh_without_tax>106.25</company_cmp_price_5000_kwh_without_tax>
+<company_cmp_price_2000_kwh_without_tax>111.72</company_cmp_price_2000_kwh_without_tax>
+<latest_electric_price>102.6</latest_electric_price>
+<latest_electric_price_month>september</latest_electric_price_month>
+<latest_electric_price_year>2024</latest_electric_price_year>
+<latest_electric_price_incl_certificate>102.6</latest_electric_price_incl_certificate>
+<latest_total_price>128.25</latest_total_price>
+<latest_tax>0.00</latest_tax>
+<latest_supplement_price>0.00</latest_supplement_price>
+<latest_supplement_price_inc_vat>0.00</latest_supplement_price_inc_vat>
+<latest_nordpool_price>0</latest_nordpool_price>
+<latest_svenska_kraftnat_price>0</latest_svenska_kraftnat_price>
+<latest_power_reserve_price>0</latest_power_reserve_price>
+<latest_balance_responsibility_price>0</latest_balance_responsibility_price>
+<latest_guarantees_of_origin_price>0</latest_guarantees_of_origin_price>
+<latest_volume_cost_price>0</latest_volume_cost_price>
+<latest_vat>25.65</latest_vat>
+<latest_certificate_price>0.00</latest_certificate_price>
+<latest_total_price_by_kwh>128.25</latest_total_price_by_kwh>
+<latest_supplement_total>0.00</latest_supplement_total>
+<latest_supplement_total_inc_vat>0.00</latest_supplement_total_inc_vat>
+<fee_by_kwh>3.65</fee_by_kwh>
+<monthly_fee>19</monthly_fee>
+<monthly_fee_excluding_vat>15.2</monthly_fee_excluding_vat>
+<tax/>
+<fixed_price>1</fixed_price>
+<mixed_price>0</mixed_price>
+<tax_type>1</tax_type>
+<tax_type_name>Normal tax</tax_type_name>
+<registration_confirmation_campaign_text/>
+<campaign_text_energy_account/>
+<fees>
+<fee>
+<category>1</category>
+<min_consumption>0</min_consumption>
+<max_consumption>999999</max_consumption>
+<price>15.2</price>
+</fee>
+</fees>
+<price_proposal/>
+</contract>
+</site>
+</customer>
+</customers>

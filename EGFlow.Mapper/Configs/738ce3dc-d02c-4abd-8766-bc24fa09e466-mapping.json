@@ -1,0 +1,40 @@
+{
+  "customerId": "738ce3dc-d02c-4abd-8766-bc24fa09e466",
+  "customerName": "Gasell",
+  "version": "1.0",
+  "rootPath": "//customer",
+  "mappings": {
+    "invoiceNumber": "site/contract/contract_id",
+    "invoiceDate": "//general_data/create_date",
+    "dueDate": "site/contract/first_valid_termination_date_incl_notice_to_quit_period",
+    "totalAmount": "site/contract/latest_total_price",
+    "currency": "'SEK'",
+    "customer": {
+      "firstName": "first_name",
+      "lastName": "last_name",
+      "email": "email",
+      "socialSecurityNumber": "soc_id",
+      "phone": "day_phone"
+    },
+    "address": {
+      "street": "customer_address",
+      "houseNumber": "",
+      "city": "customer_city",
+      "postalCode": "customer_zip_code",
+      "country": "country"
+    },
+    "lineItems": {
+      "path": "site/contract",
+      "description": "ep_product_name",
+      "period": "start_date",
+      "quantity": "../consumption_as_int",
+      "unitPrice": "latest_electric_price",
+      "amount": "latest_total_price"
+    },
+    "totals": {
+      "subtotal": "site/contract/cmp_price_5000_kwh_without_tax",
+      "vat": "site/contract/latest_vat",
+      "total": "site/contract/latest_total_price"
+    }
+  }
+}

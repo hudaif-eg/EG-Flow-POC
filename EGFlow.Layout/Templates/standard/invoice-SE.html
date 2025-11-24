@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faktura</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; font-size: 10pt; color: #333; padding: 40px; }
+        .header { display: flex; justify-content: space-between; margin-bottom: 40px; border-bottom: 2px solid #0066CC; padding-bottom: 20px; }
+        .company-info { flex: 1; }
+        .company-name { font-size: 20pt; font-weight: bold; color: #0066CC; margin-bottom: 10px; }
+        .invoice-title { font-size: 24pt; font-weight: bold; text-align: right; color: #0066CC; }
+        .invoice-details { text-align: right; margin-top: 10px; }
+        .addresses { display: flex; justify-content: space-between; margin-bottom: 30px; }
+        .address-block { flex: 1; }
+        .address-label { font-weight: bold; margin-bottom: 5px; color: #0066CC; }
+        .items-table { width: 100%; border-collapse: collapse; margin: 30px 0; }
+        .items-table th { background-color: #0066CC; color: white; padding: 10px; text-align: left; }
+        .items-table td { padding: 8px; border-bottom: 1px solid #ddd; }
+        .items-table tr:nth-child(even) { background-color: #f9f9f9; }
+        .totals { margin-top: 20px; text-align: right; }
+        .total-row { display: flex; justify-content: flex-end; margin: 5px 0; }
+        .total-label { width: 150px; text-align: right; padding-right: 20px; }
+        .total-value { width: 120px; text-align: right; font-weight: bold; }
+        .grand-total { font-size: 14pt; color: #0066CC; margin-top: 10px; padding-top: 10px; border-top: 2px solid #0066CC; }
+        .footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 9pt; color: #666; text-align: center; }
+        .payment-info { margin-top: 30px; padding: 15px; background-color: #f5f5f5; border-left: 4px solid #0066CC; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="company-info">
+            <div class="company-name">{{OrganizationName}}</div>
+            <div>{{CompanyStreet}}</div>
+            <div>{{CompanyZipCode}} {{CompanyCity}}</div>
+            <div>Org.nr: {{OrganizationNumber}}</div>
+            <div>Tel: {{CompanyPhone}}</div>
+            <div>E-post: {{CompanyEmail}}</div>
+        </div>
+        <div>
+            <div class="invoice-title">FAKTURA</div>
+            <div class="invoice-details">
+                <div><strong>Fakturanummer:</strong> {{InvoiceNumber}}</div>
+                <div><strong>Fakturadatum:</strong> {{InvoiceDate}}</div>
+                <div><strong>Förfallodatum:</strong> {{DueDate}}</div>
+                <div><strong>Kundnummer:</strong> {{CustomerNumber}}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="addresses">
+        <div class="address-block">
+            <div class="address-label">Faktureringsadress</div>
+            <div>{{CustomerName}}</div>
+            <div>{{CustomerStreet}}</div>
+            <div>{{CustomerZipCode}} {{CustomerCity}}</div>
+        </div>
+        <div class="address-block">
+            <div class="address-label">Leveransadress</div>
+            <div>{{DeliveryName}}</div>
+            <div>{{DeliveryStreet}}</div>
+            <div>{{DeliveryZipCode}} {{DeliveryCity}}</div>
+        </div>
+    </div>
+
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th>Beskrivning</th>
+                <th style="text-align: right; width: 80px;">Antal</th>
+                <th style="text-align: right; width: 100px;">á-pris</th>
+                <th style="text-align: right; width: 80px;">Moms%</th>
+                <th style="text-align: right; width: 120px;">Belopp</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#Items}}
+            <tr>
+                <td>{{Description}}</td>
+                <td style="text-align: right;">{{Quantity}}</td>
+                <td style="text-align: right;">{{UnitPrice}} kr</td>
+                <td style="text-align: right;">{{VatRate}}%</td>
+                <td style="text-align: right;">{{Amount}} kr</td>
+            </tr>
+            {{/Items}}
+        </tbody>
+    </table>
+
+    <div class="totals">
+        <div class="total-row">
+            <div class="total-label">Netto:</div>
+            <div class="total-value">{{NetAmount}} kr</div>
+        </div>
+        <div class="total-row">
+            <div class="total-label">Moms ({{VatRate}}%):</div>
+            <div class="total-value">{{VatAmount}} kr</div>
+        </div>
+        <div class="total-row grand-total">
+            <div class="total-label">Att betala:</div>
+            <div class="total-value">{{TotalAmount}} kr</div>
+        </div>
+    </div>
+
+    <div class="payment-info">
+        <strong>Betalningsinformation</strong><br>
+        Bankgiro: {{Bankgiro}}<br>
+        OCR-nummer: {{OCR}}<br>
+        Betalningsvillkor: {{PaymentTerms}}
+    </div>
+
+    <div class="footer">
+        <div>{{OrganizationName}} | Org.nr: {{OrganizationNumber}}</div>
+        <div>{{CompanyStreet}}, {{CompanyZipCode}} {{CompanyCity}}</div>
+        <div>Tel: {{CompanyPhone}} | E-post: {{CompanyEmail}} | {{CompanyWebsite}}</div>
+    </div>
+</body>
+</html>

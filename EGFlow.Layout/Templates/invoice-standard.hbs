@@ -1,0 +1,277 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice {{invoiceNumber}}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px;
+            color: #333;
+            background: white;
+        }
+
+        .invoice-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #2c3e50;
+        }
+
+        .company-info h1 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .company-info p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .invoice-title {
+            text-align: right;
+        }
+
+            .invoice-title h2 {
+                color: #e74c3c;
+                font-size: 36px;
+                margin-bottom: 5px;
+            }
+
+            .invoice-title p {
+                font-size: 18px;
+                color: #7f8c8d;
+            }
+
+        .info-section {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .bill-to, .invoice-details {
+            flex: 1;
+        }
+
+            .bill-to h3, .invoice-details h3 {
+                color: #2c3e50;
+                margin-bottom: 15px;
+                font-size: 16px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .bill-to p, .invoice-details p {
+                margin-bottom: 5px;
+                line-height: 1.6;
+            }
+
+        .invoice-details {
+            text-align: right;
+        }
+
+            .invoice-details p strong {
+                display: inline-block;
+                width: 120px;
+                text-align: right;
+                margin-right: 10px;
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        thead {
+            background-color: #34495e;
+            color: white;
+        }
+
+            thead th {
+                padding: 15px;
+                text-align: left;
+                font-weight: 600;
+                text-transform: uppercase;
+                font-size: 12px;
+                letter-spacing: 0.5px;
+            }
+
+        tbody tr {
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+            tbody tr:hover {
+                background-color: #f8f9fa;
+            }
+
+        tbody td {
+            padding: 15px;
+            font-size: 14px;
+        }
+
+            tbody td:nth-child(3),
+            tbody td:nth-child(4),
+            tbody td:nth-child(5) {
+                text-align: right;
+            }
+
+        .totals {
+            margin-left: auto;
+            width: 350px;
+        }
+
+        .totals-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            font-size: 14px;
+        }
+
+            .totals-row.subtotal {
+                border-top: 2px solid #ecf0f1;
+            }
+
+            .totals-row.total {
+                background-color: #34495e;
+                color: white;
+                font-size: 18px;
+                font-weight: bold;
+                margin-top: 10px;
+            }
+
+        .footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+
+        .payment-info {
+            background-color: #ecf0f1;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 5px;
+        }
+
+            .payment-info h3 {
+                color: #2c3e50;
+                margin-bottom: 10px;
+            }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="company-info">
+                <h1>Energy Company</h1>
+                <p>Powered by EG Flow</p>
+            </div>
+            <div class="invoice-title">
+                <h2>INVOICE</h2>
+                <p>#{{invoiceNumber}}</p>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <div class="bill-to">
+                <h3>Bill To</h3>
+                <p><strong>{{customer.fullName}}</strong></p>
+                <p>{{address.fullAddress}}</p>
+                <p>{{address.postalCode}} {{address.city}}</p>
+                <p>{{address.country}}</p>
+                {{#if customer.email}}
+                <p>Email: {{customer.email}}</p>
+                {{/if}}
+                {{#if customer.phone}}
+                <p>Phone: {{customer.phone}}</p>
+                {{/if}}
+            </div>
+
+            <div class="invoice-details">
+                <h3>Invoice Details</h3>
+                <p><strong>Invoice Date:</strong> {{formatDate invoiceDate}}</p>
+                <p><strong>Due Date:</strong> {{formatDate dueDate}}</p>
+                <p><strong>Currency:</strong> {{currency}}</p>
+                {{#if customer.socialSecurityNumber}}
+                <p><strong>SSN:</strong> {{customer.socialSecurityNumber}}</p>
+                {{/if}}
+            </div>
+        </div>
+
+        <!-- Line Items Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Period</th>
+                    <th>Qty</th>
+                    <th>Unit Price</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each lineItems}}
+                <tr>
+                    <td>{{description}}</td>
+                    <td>{{period}}</td>
+                    <td style="text-align: right;">{{quantity}}</td>
+                    <td style="text-align: right;">{{formatCurrency unitPrice}} {{../currency}}</td>
+                    <td style="text-align: right;">{{formatCurrency amount}} {{../currency}}</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+
+        <!-- Totals -->
+        <div class="totals">
+            <div class="totals-row subtotal">
+                <span>Subtotal:</span>
+                <span>{{formatCurrency totals.subtotal}} {{currency}}</span>
+            </div>
+            <div class="totals-row">
+                <span>VAT (25%):</span>
+                <span>{{formatCurrency totals.vat}} {{currency}}</span>
+            </div>
+            <div class="totals-row total">
+                <span>TOTAL:</span>
+                <span>{{formatCurrency totals.total}} {{currency}}</span>
+            </div>
+        </div>
+
+        <!-- Payment Info -->
+        <div class="payment-info">
+            <h3>Payment Information</h3>
+            <p>Please pay by {{formatDate dueDate}}</p>
+            <p>Reference: {{invoiceNumber}}</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Thank you for your business!</p>
+            <p>This is a computer-generated invoice from EG Flow POC</p>
+        </div>
+    </div>
+</body>
+</html>

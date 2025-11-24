@@ -1,0 +1,11 @@
+Hej {{CustomerName}},
+
+{{MessageBody}}
+
+{{#HasLink}}
+Läs mer: {{LinkUrl}}
+{{/HasLink}}
+
+Vid frågor, ring {{ContactPhone}} eller mejla {{ContactEmail}}.
+
+Mvh {{OrganizationName}}

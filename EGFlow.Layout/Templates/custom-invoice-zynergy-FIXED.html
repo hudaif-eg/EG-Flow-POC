@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zynergy Invoice {{InvoiceNumber}}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px;
+            color: #1a1a2e;
+            background: white;
+        }
+
+        .invoice-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border: 3px solid #0f3460;
+        }
+
+        /* ZYNERGY BRANDING - Blue Theme */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 4px solid #0f3460;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            padding: 20px;
+            margin: -40px -40px 40px -40px;
+        }
+
+        .company-info h1 {
+            color: #e94560;
+            font-size: 36px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .company-info p {
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .zynergy-badge {
+            background: #e94560;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .invoice-title {
+            text-align: right;
+        }
+
+        .invoice-title h2 {
+            color: #e94560;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .invoice-title .invoice-number {
+            font-size: 18px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .customer-details {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid #0f3460;
+        }
+
+        .customer-details h3 {
+            color: #0f3460;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .customer-details p {
+            margin-bottom: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .customer-details strong {
+            color: #0f3460;
+            font-weight: 600;
+        }
+
+        .invoice-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8f4f8 0%, #f0f8ff 100%);
+            border-radius: 8px;
+        }
+
+        .detail-item {
+            padding: 12px;
+            background: white;
+            border-radius: 5px;
+            border-left: 3px solid #0f3460;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #0f3460;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+
+        .line-items {
+            margin-bottom: 30px;
+        }
+
+        .line-items h3 {
+            color: #0f3460;
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e94560;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+        }
+
+        thead th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            color: white;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        tbody td {
+            padding: 12px 15px;
+            font-size: 14px;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .totals {
+            margin-left: auto;
+            width: 350px;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            padding: 25px;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .totals-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .totals-row:last-child {
+            border-bottom: none;
+            border-top: 2px solid #e94560;
+            padding-top: 15px;
+            margin-top: 10px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .totals-row.grand-total {
+            color: #e94560;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #0f3460;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+
+        .footer strong {
+            color: #0f3460;
+        }
+
+        .zynergy-watermark {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            background: #f0f8ff;
+            border-radius: 8px;
+            border: 2px dashed #0f3460;
+        }
+
+        .zynergy-watermark p {
+            color: #0f3460;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <!-- Header with Zynergy Branding -->
+        <div class="header">
+            <div class="company-info">
+                <h1>⚡ ZYNERGY ENERGY</h1>
+                <p>Powering Your Future</p>
+                <span class="zynergy-badge">CUSTOM TEMPLATE</span>
+            </div>
+            <div class="invoice-title">
+                <h2>INVOICE</h2>
+                <p class="invoice-number">#{{InvoiceNumber}}</p>
+            </div>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="customer-details">
+            <h3>Bill To:</h3>
+            <p><strong>Name:</strong> {{Customer.FullName}}</p>
+            <p><strong>Email:</strong> {{Customer.Email}}</p>
+            <p><strong>Phone:</strong> {{Customer.Phone}}</p>
+            <p><strong>Social Security:</strong> {{Customer.SocialSecurityNumber}}</p>
+            <p><strong>Address:</strong> {{Address.FullAddress}}, {{Address.City}} {{Address.PostalCode}}, {{Address.Country}}</p>
+        </div>
+
+        <!-- Invoice Details Grid -->
+        <div class="invoice-details-grid">
+            <div class="detail-item">
+                <div class="detail-label">Invoice Date</div>
+                <div class="detail-value">{{InvoiceDate}}</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Due Date</div>
+                <div class="detail-value">{{DueDate}}</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Currency</div>
+                <div class="detail-value">{{Currency}}</div>
+            </div>
+        </div>
+
+        <!-- Line Items -->
+        <div class="line-items">
+            <h3>Services & Products</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Period</th>
+                        <th class="text-right">Quantity</th>
+                        <th class="text-right">Unit Price</th>
+                        <th class="text-right">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each LineItems}}
+                    <tr>
+                        <td>{{Description}}</td>
+                        <td>{{Period}}</td>
+                        <td class="text-right">{{Quantity}}</td>
+                        <td class="text-right">{{UnitPrice}} {{../Currency}}</td>
+                        <td class="text-right">{{Amount}} {{../Currency}}</td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Totals -->
+        <div class="totals">
+            <div class="totals-row">
+                <span>Subtotal:</span>
+                <span>{{Totals.Subtotal}} {{Currency}}</span>
+            </div>
+            <div class="totals-row">
+                <span>VAT (25%):</span>
+                <span>{{Totals.Vat}} {{Currency}}</span>
+            </div>
+            <div class="totals-row grand-total">
+                <span>TOTAL DUE:</span>
+                <span>{{Totals.Total}} {{Currency}}</span>
+            </div>
+        </div>
+
+        <!-- Zynergy Watermark -->
+        <div class="zynergy-watermark">
+            <p>⚡ This invoice was generated using Zynergy's Custom Template ⚡</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Zynergy Energy AB</strong></p>
+            <p>Contact us: support@zynergy.se | +46 8 123 456 78</p>
+            <p>Payment Terms: Net 30 days | Late fees may apply</p>
+        </div>
+    </div>
+</body>
+</html>

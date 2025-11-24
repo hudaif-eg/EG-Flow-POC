@@ -1,0 +1,102 @@
+@EGFlow.API_HostAddress = http://localhost:5235
+
+# Health Check
+GET {{EGFlow.API_HostAddress}}/
+Accept: application/json
+
+###
+
+# Upload Batch - File Upload
+POST {{EGFlow.API_HostAddress}}/api/batches/upload
+X-Customer-Id: gasell-001
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="sample-invoice.xml"
+Content-Type: text/xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<customer>
+  <first_name>John</first_name>
+  <last_name>Doe</last_name>
+  <email>john.doe@example.com</email>
+  <soc_id>19850615-1234</soc_id>
+  <cell_phone>+46701234567</cell_phone>
+  <customer_address>Storgatan</customer_address>
+  <customer_city>Stockholm</customer_city>
+  <customer_zip_code>11122</customer_zip_code>
+  <country>Sweden</country>
+  <site>
+    <contract>
+      <contract_id>INV-2025-001</contract_id>
+      <start_date>2025-01-01</start_date>
+      <end_of_notice>2025-12-31</end_of_notice>
+      <monthly_fee>1250.00</monthly_fee>
+      <monthly_fee_excluding_vat>1000.00</monthly_fee_excluding_vat>
+      <ep_product_name>Electricity Standard Package</ep_product_name>
+    </contract>
+    <latest_vat>250.00</latest_vat>
+  </site>
+  <general_data>
+    <create_date>2025-11-18</create_date>
+  </general_data>
+</customer>
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+###
+
+# Get Batch Status
+GET {{EGFlow.API_HostAddress}}/api/batches/{batchId}
+Accept: application/json
+
+###
+
+# Upload Xellent UBL Format
+POST {{EGFlow.API_HostAddress}}/api/batches/upload
+X-Customer-Id: xellent-001
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="xellent-invoice.xml"
+Content-Type: text/xml
+
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<Invoice xmlns:com="http://rep.oio.dk/ubl/xml/schemas/0p71/common/" xmlns:main="http://rep.oio.dk/ubl/xml/schemas/0p71/maindoc/">
+  <com:ID>XEL-TEST-001</com:ID>
+  <com:IssueDate>2025-11-18</com:IssueDate>
+  <main:InvoiceCurrencyCode>SEK</main:InvoiceCurrencyCode>
+  <com:ReferencedOrder>
+    <com:IssueDate>2025-12-18</com:IssueDate>
+  </com:ReferencedOrder>
+  <com:BuyerParty>
+    <com:ContactInformation E-Mail="test@xellent.se" sms="+46701234567" />
+    <com:PartyName>
+      <com:Name>Test Customer</com:Name>
+      <com:AdditionalName>Johan Test</com:AdditionalName>
+    </com:PartyName>
+    <com:Address>
+      <com:Street>Testgatan 1</com:Street>
+      <com:HouseNumber>10</com:HouseNumber>
+      <com:CityName>Stockholm</com:CityName>
+      <com:PostalZone>11122</com:PostalZone>
+      <com:Country>
+        <com:Code>SE</com:Code>
+      </com:Country>
+    </com:Address>
+  </com:BuyerParty>
+  <com:TaxTotal>
+    <com:CategoryTotal>
+      <com:RatePercentNumeric>25</com:RatePercentNumeric>
+    </com:CategoryTotal>
+    <com:TaxAmounts>
+      <com:TaxAmount>500.00</com:TaxAmount>
+    </com:TaxAmounts>
+  </com:TaxTotal>
+  <com:LegalTotals>
+    <com:LineExtensionTotalAmount>2000.00</com:LineExtensionTotalAmount>
+    <com:ToBePaidTotalAmount>2500.00</com:ToBePaidTotalAmount>
+  </com:LegalTotals>
+</Invoice>
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+###

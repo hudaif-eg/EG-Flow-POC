@@ -1,0 +1,636 @@
+@page "/register-organization"
+@page "/register"
+@rendermode InteractiveServer
+@using System.Net.Http.Json
+@using System.ComponentModel.DataAnnotations
+@inject IHttpClientFactory HttpClientFactory
+@inject ILogger<RegisterOrganization> Logger
+@inject IConfiguration Configuration
+
+<PageTitle>Register Organization</PageTitle>
+
+<div class="register-container">
+    <div class="register-card">
+        <h1>🏢 Register New Organization</h1>
+        <p class="subtitle">Create a new organization in EGFlow system</p>
+
+        <EditForm Model="@orgModel" OnValidSubmit="@HandleSubmit">
+            <DataAnnotationsValidator />
+
+            <div class="form-section">
+                <h3>Basic Information</h3>
+                
+                <div class="form-group">
+                    <label for="orgName">Organization Name <span class="required">*</span></label>
+                    <InputText id="orgName" @bind-Value="orgModel.OrganizationName" class="form-control" placeholder="Enter organization name" />
+                    <ValidationMessage For="@(() => orgModel.OrganizationName)" />
+                </div>
+
+                <div class="form-group">
+                    <label for="orgNumber">Organization Number</label>
+                    <InputText id="orgNumber" @bind-Value="orgModel.OrganizationNumber" class="form-control" placeholder="555553-4567" />
+                </div>
+
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <InputSelect id="country" @bind-Value="orgModel.Country" class="form-control">
+                        <option value="SE">Sweden</option>
+                        <option value="NO">Norway</option>
+                        <option value="DK">Denmark</option>
+                        <option value="FI">Finland</option>
+                    </InputSelect>
+                </div>
+
+                <div class="form-group">
+                    <label for="xmlFormat">XML Format</label>
+                    <InputText id="xmlFormat" @bind-Value="orgModel.XmlFormat" class="form-control" placeholder="simg" />
+                    <small>XML format identifier (e.g., simg, standard, custom)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="xmlEncoding">XML Encoding</label>
+                    <InputSelect id="xmlEncoding" @bind-Value="orgModel.XmlEncoding" class="form-control">
+                        <option value="UTF-8">UTF-8 (Default, International)</option>
+                        <option value="ISO-8859-1">ISO-8859-1 (Latin-1, Swedish å ä ö)</option>
+                        <option value="Windows-1252">Windows-1252 (Legacy Windows)</option>
+                        <option value="UTF-16">UTF-16</option>
+                    </InputSelect>
+                    <small>Character encoding used in your XML files</small>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Contact Information</h3>
+                
+                <div class="form-group">
+                    <label for="email">Support Email</label>
+                    <InputText id="email" @bind-Value="orgModel.ContactEmail" class="form-control" placeholder="support@company.com" />
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Support Phone</label>
+                    <InputText id="phone" @bind-Value="orgModel.ContactPhone" class="form-control" placeholder="+45 123 456" />
+                </div>
+                
+                <div class="form-group">
+                    <label for="street">Street Address</label>
+                    <InputText id="street" @bind-Value="orgModel.AddressStreet" class="form-control" placeholder="Energigatan 15" />
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="zipcode">Zip Code</label>
+                        <InputText id="zipcode" @bind-Value="orgModel.AddressZipCode" class="form-control" placeholder="123 45" />
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <InputText id="city" @bind-Value="orgModel.AddressCity" class="form-control" placeholder="Stockholm" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Dispatch Settings</h3>
+                <p class="info-text">Choose how invoices will be delivered to customers</p>
+                
+                <div class="form-group">
+                    <label>
+                        <InputCheckbox @bind-Value="orgModel.EmailEnabled" />
+                        Enable Email Delivery
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <InputCheckbox @bind-Value="orgModel.SmsEnabled" />
+                        Enable SMS Delivery
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <InputCheckbox @bind-Value="orgModel.LetterEnabled" />
+                        Enable Letter (Postal Mail) Delivery
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Branding</h3>
+                
+                <div class="form-group">
+                    <label for="logoUrl">Logo URL</label>
+                    <InputText id="logoUrl" @bind-Value="orgModel.LogoUrl" class="form-control" placeholder="https://company.com/logo.png" />
+                    <small>URL to your company logo</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="primaryColor">Primary Color</label>
+                    <InputText id="primaryColor" @bind-Value="orgModel.PrimaryColor" class="form-control" placeholder="#004B87" />
+                    <small>Hex color code</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="secondaryColor">Secondary Color</label>
+                    <InputText id="secondaryColor" @bind-Value="orgModel.SecondaryColor" class="form-control" placeholder="#F0F0F0" />
+                    <small>Hex color code</small>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Custom Templates (Optional)</h3>
+                <p class="info-text">Upload custom templates or leave empty to use standard EGFlow templates</p>
+                
+                <div class="form-group">
+                    <label for="invoiceTemplate">Invoice Template (HTML)</label>
+                    <InputFile OnChange="@((e) => HandleTemplateSelected(e, "invoice"))" accept=".html,.hbs" class="form-control" id="invoiceTemplate" />
+                    @if (!string.IsNullOrEmpty(selectedTemplates["invoice"]))
+                    {
+                        <small class="file-selected">✓ @selectedTemplates["invoice"]</small>
+                    }
+                    else
+                    {
+                        <small>Will use: templates/standard/invoice-SE.html</small>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label for="emailTemplate">Email Template (HTML)</label>
+                    <InputFile OnChange="@((e) => HandleTemplateSelected(e, "email"))" accept=".html" class="form-control" id="emailTemplate" />
+                    @if (!string.IsNullOrEmpty(selectedTemplates["email"]))
+                    {
+                        <small class="file-selected">✓ @selectedTemplates["email"]</small>
+                    }
+                    else
+                    {
+                        <small>Will use: templates/standard/email-template.html</small>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label for="letterTemplate">Letter Template (HTML)</label>
+                    <InputFile OnChange="@((e) => HandleTemplateSelected(e, "letter"))" accept=".html" class="form-control" id="letterTemplate" />
+                    @if (!string.IsNullOrEmpty(selectedTemplates["letter"]))
+                    {
+                        <small class="file-selected">✓ @selectedTemplates["letter"]</small>
+                    }
+                    else
+                    {
+                        <small>Will use: templates/standard/letter-template.html</small>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label for="smsTemplate">SMS Template (TXT)</label>
+                    <InputFile OnChange="@((e) => HandleTemplateSelected(e, "sms"))" accept=".txt" class="form-control" id="smsTemplate" />
+                    @if (!string.IsNullOrEmpty(selectedTemplates["sms"]))
+                    {
+                        <small class="file-selected">✓ @selectedTemplates["sms"]</small>
+                    }
+                    else
+                    {
+                        <small>Will use: templates/standard/sms-template.txt</small>
+                    }
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>API Endpoint</label>
+                <div class="api-url">@apiEndpoint</div>
+            </div>
+
+            <button type="submit" class="btn-submit" disabled="@isSubmitting">
+                @if (isSubmitting)
+                {
+                    <span class="spinner"></span>
+                    <span>Creating...</span>
+                }
+                else
+                {
+                    <span>Create Organization</span>
+                }
+            </button>
+        </EditForm>
+
+        @if (!string.IsNullOrEmpty(responseMessage))
+        {
+            <div class="response @responseClass">
+                <div class="response-title">@responseTitle</div>
+                <div class="response-content">@((MarkupString)responseMessage)</div>
+                @if (createdOrgId != null)
+                {
+                    <div class="org-id-display">
+                        <strong>Organization ID:</strong> <code>@createdOrgId</code>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private OrganizationFormModel orgModel = new();
+    private bool isSubmitting = false;
+    private string responseMessage = string.Empty;
+    private string responseTitle = string.Empty;
+    private string responseClass = string.Empty;
+    private string? createdOrgId = null;
+    private string apiEndpoint = string.Empty;
+    
+    private Dictionary<string, string> selectedTemplates = new()
+    {
+        { "invoice", "" },
+        { "email", "" },
+        { "letter", "" },
+        { "sms", "" }
+    };
+    
+    private Dictionary<string, IBrowserFile> templateFiles = new();
+
+    protected override void OnInitialized()
+    {
+        var apiUrl = Configuration["ApiUrl"] ?? "https://localhost:7266";
+        apiEndpoint = $"{apiUrl}/api/organizations";
+    }
+
+    private void HandleTemplateSelected(InputFileChangeEventArgs e, string templateType)
+    {
+        var file = e.File;
+        if (file != null)
+        {
+            selectedTemplates[templateType] = file.Name;
+            templateFiles[templateType] = file;
+            StateHasChanged();
+        }
+    }
+
+    private async Task HandleSubmit()
+    {
+        isSubmitting = true;
+        responseMessage = string.Empty;
+        createdOrgId = null;
+        StateHasChanged();
+
+        try
+        {
+            var client = HttpClientFactory.CreateClient();
+            
+            // Use multipart/form-data with individual form fields (not JSON)
+            var formData = new MultipartFormDataContent();
+            
+            // Add all form fields individually
+            formData.Add(new StringContent(orgModel.OrganizationName), "OrganizationName");
+            if (!string.IsNullOrWhiteSpace(orgModel.OrganizationNumber))
+                formData.Add(new StringContent(orgModel.OrganizationNumber), "OrganizationNumber");
+            formData.Add(new StringContent(orgModel.Country), "Country");
+            if (!string.IsNullOrWhiteSpace(orgModel.XmlFormat))
+                formData.Add(new StringContent(orgModel.XmlFormat), "XmlFormat");
+            formData.Add(new StringContent(orgModel.XmlEncoding), "XmlEncoding");
+            
+            // Contact fields
+            if (!string.IsNullOrWhiteSpace(orgModel.ContactEmail))
+                formData.Add(new StringContent(orgModel.ContactEmail), "ContactEmail");
+            if (!string.IsNullOrWhiteSpace(orgModel.ContactPhone))
+                formData.Add(new StringContent(orgModel.ContactPhone), "ContactPhone");
+            if (!string.IsNullOrWhiteSpace(orgModel.AddressStreet))
+                formData.Add(new StringContent(orgModel.AddressStreet), "Street");
+            if (!string.IsNullOrWhiteSpace(orgModel.AddressCity))
+                formData.Add(new StringContent(orgModel.AddressCity), "City");
+            if (!string.IsNullOrWhiteSpace(orgModel.AddressZipCode))
+                formData.Add(new StringContent(orgModel.AddressZipCode), "PostalCode");
+            
+            // Branding
+            if (!string.IsNullOrWhiteSpace(orgModel.LogoUrl))
+                formData.Add(new StringContent(orgModel.LogoUrl), "LogoUrl");
+            if (!string.IsNullOrWhiteSpace(orgModel.PrimaryColor))
+                formData.Add(new StringContent(orgModel.PrimaryColor), "PrimaryColor");
+            if (!string.IsNullOrWhiteSpace(orgModel.SecondaryColor))
+                formData.Add(new StringContent(orgModel.SecondaryColor), "SecondaryColor");
+            
+            // Dispatch
+            formData.Add(new StringContent(orgModel.EmailEnabled.ToString()), "EnableEmail");
+            formData.Add(new StringContent(orgModel.SmsEnabled.ToString()), "EnableSms");
+            formData.Add(new StringContent(orgModel.LetterEnabled.ToString()), "EnableLetter");
+
+            // Add template files if uploaded
+            if (templateFiles.ContainsKey("invoice") && templateFiles["invoice"] != null)
+            {
+                var file = templateFiles["invoice"];
+                var fileContent = new StreamContent(file.OpenReadStream(maxAllowedSize: 5 * 1024 * 1024));
+                fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(file.ContentType);
+                formData.Add(fileContent, "TemplateInvoice", file.Name);
+            }
+            
+            if (templateFiles.ContainsKey("email") && templateFiles["email"] != null)
+            {
+                var file = templateFiles["email"];
+                var fileContent = new StreamContent(file.OpenReadStream(maxAllowedSize: 5 * 1024 * 1024));
+                fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(file.ContentType);
+                formData.Add(fileContent, "TemplateEmail", file.Name);
+            }
+            
+            if (templateFiles.ContainsKey("letter") && templateFiles["letter"] != null)
+            {
+                var file = templateFiles["letter"];
+                var fileContent = new StreamContent(file.OpenReadStream(maxAllowedSize: 5 * 1024 * 1024));
+                fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(file.ContentType);
+                formData.Add(fileContent, "TemplateLetter", file.Name);
+            }
+            
+            if (templateFiles.ContainsKey("sms") && templateFiles["sms"] != null)
+            {
+                var file = templateFiles["sms"];
+                var fileContent = new StreamContent(file.OpenReadStream(maxAllowedSize: 5 * 1024 * 1024));
+                fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(file.ContentType);
+                formData.Add(fileContent, "TemplateSms", file.Name);
+            }
+
+            var response = await client.PostAsync(apiEndpoint, formData);
+            var responseContent = await response.Content.ReadAsStringAsync();
+
+            if (response.IsSuccessStatusCode)
+            {
+                var result = System.Text.Json.JsonSerializer.Deserialize<System.Text.Json.JsonElement>(responseContent);
+                createdOrgId = result.GetProperty("organizationId").GetString();
+                
+                responseClass = "success";
+                responseTitle = "✅ Organization Created Successfully!";
+                responseMessage = $"Organization <strong>{orgModel.OrganizationName}</strong> has been created.<br/>Use this Organization ID for batch uploads.";
+                
+                if (templateFiles.Any())
+                {
+                    responseMessage += $"<br/><br/>✓ {templateFiles.Count} custom template(s) uploaded";
+                }
+                
+                Logger.LogInformation("Organization created successfully: {OrgId}", createdOrgId);
+                
+                // Clear form
+                orgModel = new();
+                templateFiles.Clear();
+                selectedTemplates = new()
+                {
+                    { "invoice", "" },
+                    { "email", "" },
+                    { "letter", "" },
+                    { "sms", "" }
+                };
+            }
+            else
+            {
+                responseClass = "error";
+                responseTitle = "❌ Creation Failed";
+                responseMessage = $"Failed to create organization<br/><small>{responseContent}</small>";
+                Logger.LogError("Failed to create organization: {Response}", responseContent);
+            }
+        }
+        catch (Exception ex)
+        {
+            responseClass = "error";
+            responseTitle = "❌ Error";
+            responseMessage = $"An error occurred: {ex.Message}";
+            Logger.LogError(ex, "Error creating organization");
+        }
+        finally
+        {
+            isSubmitting = false;
+            StateHasChanged();
+        }
+    }
+
+    public class OrganizationFormModel
+    {
+        [Required(ErrorMessage = "Organization name is required")]
+        public string OrganizationName { get; set; } = string.Empty;
+        public string? OrganizationNumber { get; set; }
+        public string Country { get; set; } = "SE";
+        public string? XmlFormat { get; set; }
+        public string XmlEncoding { get; set; } = "UTF-8";
+        
+        // Contact
+        public string? ContactEmail { get; set; }
+        public string? ContactPhone { get; set; }
+        public string? AddressStreet { get; set; }
+        public string? AddressZipCode { get; set; }
+        public string? AddressCity { get; set; }
+        
+        // Dispatch
+        public bool EmailEnabled { get; set; } = true;
+        public bool SmsEnabled { get; set; } = false;
+        public bool LetterEnabled { get; set; } = false;
+        
+        // Branding
+        public string? LogoUrl { get; set; }
+        public string? PrimaryColor { get; set; }
+        public string? SecondaryColor { get; set; }
+    }
+}
+
+<style>
+    .register-container {
+        min-height: calc(100vh - 100px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px 20px;
+    }
+
+    .register-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        padding: 40px;
+        max-width: 900px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    h1 {
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 28px;
+    }
+
+    .subtitle {
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 14px;
+    }
+
+    .form-section {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+    }
+
+    .form-section h3 {
+        color: #667eea;
+        margin-bottom: 20px;
+        font-size: 18px;
+        border-bottom: 2px solid #667eea;
+        padding-bottom: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .required {
+        color: #dc3545;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .form-control:focus {
+        border-color: #667eea;
+        outline: none;
+    }
+
+    small {
+        display: block;
+        margin-top: 5px;
+        color: #666;
+        font-size: 12px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-submit:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .spinner {
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top: 3px solid white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        animation: spin 1s linear infinite;
+    }
+
+    @@keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .response {
+        margin-top: 30px;
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    .response.success {
+        background: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+    }
+
+    .response.error {
+        background: #f8d7da;
+        border: 1px solid #f5c6cb;
+        color: #721c24;
+    }
+
+    .response-title {
+        font-weight: 600;
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    .response-content {
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+
+    .org-id-display {
+        margin-top: 15px;
+        padding: 15px;
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 5px;
+    }
+
+    .org-id-display code {
+        background: #667eea;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+        font-size: 14px;
+    }
+
+    .api-url {
+        background: #f8f9fa;
+        padding: 10px;
+        border-radius: 5px;
+        font-family: monospace;
+        font-size: 12px;
+        color: #666;
+        word-break: break-all;
+    }
+
+    .info-text {
+        color: #666;
+        font-size: 13px;
+        margin-bottom: 20px;
+        font-style: italic;
+    }
+
+    .file-selected {
+        color: #28a745;
+        font-weight: 600;
+    }
+
+    @@media (max-width: 768px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+        
+        .register-card {
+            padding: 20px;
+        }
+    }
+</style>

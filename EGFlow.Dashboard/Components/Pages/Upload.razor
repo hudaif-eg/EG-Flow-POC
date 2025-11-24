@@ -1,0 +1,464 @@
+@page "/upload"
+@rendermode InteractiveServer
+@using System.Net.Http.Headers
+@using System.Text.Json
+@inject IHttpClientFactory HttpClientFactory
+@inject ILogger<Upload> Logger
+@inject IConfiguration Configuration
+
+<PageTitle>Upload XML Batch</PageTitle>
+
+<div class="upload-container">
+    <div class="upload-card">
+        <h1>📤 EGFlow Batch Upload</h1>
+        <p class="subtitle">Upload XML invoice files for processing</p>
+
+        <EditForm Model="@uploadModel" OnValidSubmit="@HandleUpload">
+            <DataAnnotationsValidator />
+
+            <div class="form-group">
+                <label for="organization">Organization</label>
+                @if (isLoadingOrganizations)
+                {
+                    <div class="loading-state">Loading organizations...</div>
+                }
+                else if (organizations.Count == 0)
+                {
+                    <div class="info-message">
+                        No organizations found. <a href="/register-organization">Register an organization first</a>
+                    </div>
+                }
+                else
+                {
+                    <InputSelect id="organization" @bind-Value="uploadModel.OrganizationId" class="form-control">
+                        <option value="">-- Select Organization --</option>
+                        @foreach (var org in organizations)
+                        {
+                            <option value="@org.OrganizationId">@org.OrganizationName (@org.OrganizationId)</option>
+                        }
+                    </InputSelect>
+                }
+                <ValidationMessage For="@(() => uploadModel.OrganizationId)" />
+            </div>
+
+            <div class="form-group">
+                <label>XML File</label>
+                <div class="file-upload-wrapper @(isDragging ? "drag-over" : "")"
+                     @ondragenter="HandleDragEnter"
+                     @ondragleave="HandleDragLeave"
+                     @ondragover:preventDefault
+                     @ondrop="HandleDrop"
+                     @ondrop:preventDefault>
+                    
+                    <InputFile OnChange="@HandleFileSelected" accept=".xml" class="file-input" id="fileInput" />
+                    
+                    <label for="fileInput" class="file-upload-label">
+                        <div class="upload-icon">📁</div>
+                        @if (string.IsNullOrEmpty(selectedFileName))
+                        {
+                            <p>Click to browse or drag & drop XML file here</p>
+                            <small>Maximum file size: 10MB</small>
+                        }
+                        else
+                        {
+                            <div class="file-name">✓ @selectedFileName</div>
+                        }
+                    </label>
+                </div>
+                <ValidationMessage For="@(() => uploadModel.File)" />
+            </div>
+
+            <div class="form-group">
+                <label>API Endpoint</label>
+                <div class="api-url">@apiEndpoint</div>
+            </div>
+
+            <button type="submit" class="btn-upload" disabled="@isUploading">
+                @if (isUploading)
+                {
+                    <span class="spinner"></span>
+                    <span>Uploading...</span>
+                }
+                else
+                {
+                    <span>Upload Batch</span>
+                }
+            </button>
+        </EditForm>
+
+        @if (!string.IsNullOrEmpty(responseMessage))
+        {
+            <div class="response @responseClass">
+                <div class="response-title">@responseTitle</div>
+                <div class="response-content">@responseMessage</div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private UploadModel uploadModel = new();
+    private string selectedFileName = string.Empty;
+    private bool isUploading = false;
+    private bool isDragging = false;
+    private string responseMessage = string.Empty;
+    private string responseTitle = string.Empty;
+    private string responseClass = string.Empty;
+    private string apiEndpoint = string.Empty;
+    private string apiBaseUrl = string.Empty;
+    private bool isLoadingOrganizations = true;
+    private List<OrganizationListItem> organizations = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Get the API URL - prefer HTTPS if available
+        apiBaseUrl = Configuration["services:egflow-api:https:0"] 
+                  ?? Configuration["services:egflow-api:http:0"]
+                  ?? "https://localhost:7266";
+        
+        apiEndpoint = $"{apiBaseUrl.TrimEnd('/')}/api/batches/upload";
+        
+        Logger.LogInformation("API Endpoint configured as: {ApiEndpoint}", apiEndpoint);
+
+        // Load organizations
+        await LoadOrganizations();
+    }
+
+    private async Task LoadOrganizations()
+    {
+        try
+        {
+            isLoadingOrganizations = true;
+            var httpClient = HttpClientFactory.CreateClient();
+            var response = await httpClient.GetAsync($"{apiBaseUrl}/api/organizations");
+
+            if (response.IsSuccessStatusCode)
+            {
+                var json = await response.Content.ReadAsStringAsync();
+                var result = JsonSerializer.Deserialize<OrganizationsResponse>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                
+                if (result?.Data != null)
+                {
+                    organizations = result.Data;
+                    Logger.LogInformation("Loaded {Count} organizations", organizations.Count);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Error loading organizations");
+        }
+        finally
+        {
+            isLoadingOrganizations = false;
+        }
+    }
+
+    private void HandleFileSelected(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+        if (file != null)
+        {
+            selectedFileName = file.Name;
+            uploadModel.File = file;
+        }
+    }
+
+    private void HandleDragEnter()
+    {
+        isDragging = true;
+    }
+
+    private void HandleDragLeave()
+    {
+        isDragging = false;
+    }
+
+    private async Task HandleDrop(DragEventArgs e)
+    {
+        isDragging = false;
+    }
+
+    private async Task HandleUpload()
+    {
+        if (uploadModel.File == null || string.IsNullOrEmpty(uploadModel.OrganizationId))
+        {
+            ShowResponse("error", "❌ Error", "Please select an organization and file");
+            return;
+        }
+
+        isUploading = true;
+        responseMessage = string.Empty;
+        StateHasChanged();
+
+        try
+        {
+            using var content = new MultipartFormDataContent();
+            
+            var fileContent = new StreamContent(uploadModel.File.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024));
+            fileContent.Headers.ContentType = new MediaTypeHeaderValue("application/xml");
+            content.Add(fileContent, "file", uploadModel.File.Name);
+
+            var httpClient = HttpClientFactory.CreateClient();
+            httpClient.DefaultRequestHeaders.Add("X-Customer-Id", uploadModel.OrganizationId);
+
+            var response = await httpClient.PostAsync(apiEndpoint, content);
+            var responseBody = await response.Content.ReadAsStringAsync();
+
+            if (response.IsSuccessStatusCode)
+            {
+                ShowResponse("success", "✅ Upload Successful!", responseBody);
+                uploadModel = new();
+                selectedFileName = string.Empty;
+            }
+            else
+            {
+                ShowResponse("error", "❌ Upload Failed", responseBody);
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Error uploading file");
+            ShowResponse("error", "❌ Error", ex.Message);
+        }
+        finally
+        {
+            isUploading = false;
+            StateHasChanged();
+        }
+    }
+
+    private void ShowResponse(string type, string title, string message)
+    {
+        responseClass = type;
+        responseTitle = title;
+        responseMessage = message;
+    }
+
+    public class UploadModel
+    {
+        public string OrganizationId { get; set; } = string.Empty;
+        public IBrowserFile? File { get; set; }
+    }
+
+    public class OrganizationListItem
+    {
+        public string OrganizationId { get; set; } = string.Empty;
+        public string OrganizationName { get; set; } = string.Empty;
+        public string? OrganizationNumber { get; set; }
+    }
+
+    public class OrganizationsResponse
+    {
+        public bool Success { get; set; }
+        public List<OrganizationListItem> Data { get; set; } = new();
+    }
+}
+
+<style>
+    .upload-container {
+        min-height: calc(100vh - 100px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px;
+    }
+
+    .upload-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        padding: 40px;
+        max-width: 600px;
+        width: 100%;
+    }
+
+    h1 {
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 28px;
+    }
+
+    .subtitle {
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 14px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .file-upload-wrapper {
+        background: #f8f9fa;
+        border: 2px dashed #d0d0d0;
+        border-radius: 8px;
+        padding: 30px;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .file-upload-wrapper:hover {
+        border-color: #667eea;
+        background: #f0f4ff;
+    }
+
+    .file-upload-wrapper.drag-over {
+        border-color: #667eea;
+        background: #e8f0ff;
+    }
+
+    .file-input {
+        position: absolute;
+        width: 0.1px;
+        height: 0.1px;
+        opacity: 0;
+        overflow: hidden;
+        z-index: -1;
+    }
+
+    .file-upload-label {
+        cursor: pointer;
+        display: block;
+    }
+
+    .upload-icon {
+        font-size: 48px;
+        margin-bottom: 10px;
+    }
+
+    .file-name {
+        margin-top: 10px;
+        padding: 8px 12px;
+        background: #667eea;
+        color: white;
+        border-radius: 5px;
+        display: inline-block;
+        font-size: 13px;
+    }
+
+    .btn-upload {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn-upload:hover:not(:disabled) {
+        transform: translateY(-2px);
+    }
+
+    .btn-upload:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .spinner {
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top: 3px solid white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        animation: spin 1s linear infinite;
+    }
+
+    @@keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .response {
+        margin-top: 30px;
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    .response.success {
+        background: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+    }
+
+    .response.error {
+        background: #f8d7da;
+        border: 1px solid #f5c6cb;
+        color: #721c24;
+    }
+
+    .response-title {
+        font-weight: 600;
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    .response-content {
+        font-family: 'Courier New', monospace;
+        font-size: 13px;
+        white-space: pre-wrap;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    .api-url {
+        background: #f8f9fa;
+        padding: 10px;
+        border-radius: 5px;
+        font-family: monospace;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .loading-state {
+        padding: 12px;
+        background: #f0f4ff;
+        border: 2px solid #d0d0d0;
+        border-radius: 8px;
+        text-align: center;
+        color: #667eea;
+        font-weight: 500;
+    }
+
+    .info-message {
+        padding: 12px;
+        background: #fff8dc;
+        border: 2px solid #ffd700;
+        border-radius: 8px;
+        color: #856404;
+    }
+
+    .info-message a {
+        color: #667eea;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .info-message a:hover {
+        text-decoration: underline;
+    }
+</style>

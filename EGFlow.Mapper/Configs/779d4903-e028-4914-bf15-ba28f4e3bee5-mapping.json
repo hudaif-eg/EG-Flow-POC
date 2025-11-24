@@ -1,0 +1,40 @@
+{
+  "customerId": "779d4903-e028-4914-bf15-ba28f4e3bee5",
+  "customerName": "Zynergy AB",
+  "version": "1.0",
+  "rootPath": "//Batch/Invoice",
+  "mappings": {
+    "invoiceNumber": "InvoiceData/InvoiceNumber",
+    "invoiceDate": "InvoiceData/InvoiceDate",
+    "dueDate": "InvoiceData/DueDate",
+    "totalAmount": "InvoiceData/InvoiceAmount",
+    "currency": "InvoiceData/Currency",
+    "customer": {
+      "firstName": "Customer/FirstName",
+      "lastName": "Customer/LastName",
+      "email": "Customer/EmailAddress",
+      "socialSecurityNumber": "Customer/SocialSecurityNo_SE",
+      "phone": "Customer/PhoneNumber"
+    },
+    "address": {
+      "street": "InvoiceAddress/Street",
+      "houseNumber": "InvoiceAddress/HouseNumber",
+      "city": "InvoiceAddress/City",
+      "postalCode": "InvoiceAddress/PostalCode",
+      "country": "InvoiceAddress/Country"
+    },
+    "lineItems": {
+      "path": "InvoiceBasisLayouts/InvoiceLayout/InvoiceRows/Group/Rows/Row",
+      "description": "Column[@Index='1']",
+      "period": "Column[@Index='2']",
+      "quantity": "Column[@Index='3']",
+      "unitPrice": "Column[@Index='4']",
+      "amount": "Column[@Index='5']"
+    },
+    "totals": {
+      "subtotal": "InvoiceData/VATTotalAmount",
+      "vat": "InvoiceData/VATTotalVATAmount",
+      "total": "InvoiceData/InvoiceAmount"
+    }
+  }
+}

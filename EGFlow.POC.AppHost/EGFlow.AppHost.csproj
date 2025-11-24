@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <Sdk Name="Aspire.AppHost.Sdk" Version="9.3.1" />
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>080daf30-032b-4512-8692-d92dd295b46f</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="13.0.0" />
+    <PackageReference Include="Aspire.Hosting.Azure.Storage" Version="13.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EGFlow.API\EGFlow.API.csproj" />
+    <ProjectReference Include="..\EGFlow.Dashboard\EGFlow.Dashboard.csproj" />
+    <ProjectReference Include="..\EGFlow.Delivery\EGFlow.Delivery.csproj" />
+    <ProjectReference Include="..\EGFlow.Layout\EGFlow.Layout.csproj" />
+    <ProjectReference Include="..\EGFlow.Mapper\EGFlow.Mapper.csproj" />
+    <ProjectReference Include="..\EGFlow.Parser\EGFlow.Parser.csproj" />
+  </ItemGroup>
+
+</Project>

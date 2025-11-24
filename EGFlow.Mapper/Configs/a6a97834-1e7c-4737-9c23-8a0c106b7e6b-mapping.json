@@ -1,0 +1,32 @@
+{
+  "customerId": "a6a97834-1e7c-4737-9c23-8a0c106b7e6b",
+  "customerName": "Xellent Energy (UBL Format)",
+  "version": "1.0",
+  "rootPath": "//*[local-name()='Invoice']",
+  "mappings": {
+    "invoiceNumber": "*[local-name()='ID']",
+    "invoiceDate": "*[local-name()='IssueDate']",
+    "dueDate": "*[local-name()='ReferencedOrder']/*[local-name()='IssueDate']",
+    "totalAmount": "*[local-name()='LegalTotals']/*[local-name()='ToBePaidTotalAmount']",
+    "currency": "*[local-name()='InvoiceCurrencyCode']",
+    "customer": {
+      "fullName": "*[local-name()='BuyerParty']/*[local-name()='PartyName']/*[local-name()='Name']",
+      "contactName": "*[local-name()='BuyerParty']/*[local-name()='PartyName']/*[local-name()='AdditionalName']",
+      "email": "*[local-name()='BuyerParty']/*[local-name()='ContactInformation']/@E-Mail",
+      "customerNumber": "*[local-name()='BuyerParty']/*[local-name()='ID']",
+      "phone": "*[local-name()='BuyerParty']/*[local-name()='ContactInformation']/@sms"
+    },
+    "address": {
+      "street": "*[local-name()='BuyerParty']/*[local-name()='Address']/*[local-name()='Street']",
+      "houseNumber": "*[local-name()='BuyerParty']/*[local-name()='Address']/*[local-name()='HouseNumber']",
+      "city": "*[local-name()='BuyerParty']/*[local-name()='Address']/*[local-name()='CityName']",
+      "postalCode": "*[local-name()='BuyerParty']/*[local-name()='Address']/*[local-name()='PostalZone']",
+      "country": "*[local-name()='BuyerParty']/*[local-name()='Address']/*[local-name()='Country']/*[local-name()='Code']"
+    },
+    "totals": {
+      "subtotal": "*[local-name()='LegalTotals']/*[local-name()='LineExtensionTotalAmount']",
+      "vat": "*[local-name()='TaxTotal']/*[local-name()='TaxAmounts']/*[local-name()='TaxAmount']",
+      "total": "*[local-name()='LegalTotals']/*[local-name()='ToBePaidTotalAmount']"
+    }
+  }
+}

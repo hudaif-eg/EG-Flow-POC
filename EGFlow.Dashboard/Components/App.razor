@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="splash.css" />
+    <link rel="stylesheet" href="EGFlow.Dashboard.styles.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <HeadOutlet />
+</head>
+
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <img src="eg-logo.png" alt="EG Software" class="splash-logo" />
+    </div>
+
+    <Routes />
+    
+    <script src="_framework/blazor.web.js"></script>
+    <script>
+        // Hide splash screen after 1.5 seconds
+        setTimeout(function() {
+            var splash = document.getElementById('splash-screen');
+            if (splash) {
+                splash.classList.add('hidden');
+            }
+        }, 1500);
+    </script>
+</body>
+
+</html>
