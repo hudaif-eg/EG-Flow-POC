@@ -118,14 +118,30 @@ public static class ContainerHelper
 }
 
 /// <summary>
-/// Queue names (unchanged from original)
+/// Queue names for new architecture
 /// </summary>
 public static class QueueNames
 {
-    public const string MapperQueue = "mapper-queue";
-    public const string ParserQueue = "parser-queue";
-    public const string LayoutQueue = "layout-queue";
-    public const string DeliveryQueue = "delivery-queue";
+    // Main processing queues
+    public const string BatchFilesQueue = "batch-files";
+    public const string BatchFileItemsQueue = "batch-file-items";
+    public const string PdfGenerationQueue = "pdf-generation";
+    public const string DeliveryQueue = "delivery";
+    
+    // Poison queues (dead letter queues)
+    public const string BatchFilesPoisonQueue = "batch-files-poison";
+    public const string BatchFileItemsPoisonQueue = "batch-file-items-poison";
+    public const string PdfGenerationPoisonQueue = "pdf-generation-poison";
+    public const string DeliveryPoisonQueue = "delivery-poison";
+    
+    // Retry configuration
+    public const int MaxRetryAttempts = 3;
+    public static readonly TimeSpan[] RetryDelays = 
+    {
+        TimeSpan.FromMinutes(1),   // First retry: 1 minute
+        TimeSpan.FromMinutes(5),   // Second retry: 5 minutes
+        TimeSpan.FromMinutes(15)   // Third retry: 15 minutes
+    };
 }
 
 /// <summary>

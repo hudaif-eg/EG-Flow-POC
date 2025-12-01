@@ -40,7 +40,7 @@ public class Worker : BackgroundService
             {
                 // Poll mapper queue for messages
                 var message = await _queueService.ReceiveMessageAsync<MapperQueueMessage>(
-                    QueueNames.MapperQueue,
+                    "mapper-queue",
                     TimeSpan.FromMinutes(5));
 
                 if (message != null)
@@ -126,7 +126,7 @@ public class Worker : BackgroundService
             _logger.LogInformation("Step 5: Queueing for parser");
 
             // 5. Queue for parsing
-            await _queueService.SendMessageAsync(QueueNames.ParserQueue, new ParserQueueMessage
+            await _queueService.SendMessageAsync("parser-queue", new ParserQueueMessage
             {
                 BatchId = message.BatchId,
                 StandardXmlPath = standardXmlPath,

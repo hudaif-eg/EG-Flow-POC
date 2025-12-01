@@ -8,10 +8,14 @@ builder.AddServiceDefaults();
 
 builder.Services.AddEGFlowSharedServices();
 
+// OLD Architecture services (keep for backward compatibility during transition)
 builder.Services.AddSingleton<IMappingConfigLoader, MappingConfigLoader>();
 builder.Services.AddSingleton<IXmlTransformService, XmlTransformService>();
+// builder.Services.AddHostedService<Worker>(); // OLD worker - commented out
 
-builder.Services.AddHostedService<Worker>();
+// NEW Architecture services
+builder.Services.AddSingleton<IBatchFilesProcessor, BatchFilesProcessor>();
+builder.Services.AddHostedService<BatchFilesWorker>(); // NEW worker
 
 var host = builder.Build();
 host.Run();

@@ -42,7 +42,7 @@ public class Worker : BackgroundService
             {
                 // Poll layout queue
                 var message = await _queueService.ReceiveMessageAsync<LayoutQueueMessage>(
-                    QueueNames.LayoutQueue);
+                    "layout-queue");
 
                 if (message != null)
                 {

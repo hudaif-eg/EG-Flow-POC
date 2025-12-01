@@ -43,7 +43,7 @@ public class Worker : BackgroundService
             {
                 // Poll parser queue
                 var message = await _queueService.ReceiveMessageAsync<ParserQueueMessage>(
-                    QueueNames.ParserQueue);
+                    "parser-queue");
 
                 if (message != null)
                 {
@@ -120,7 +120,7 @@ public class Worker : BackgroundService
                 _logger.LogInformation(" Created item metadata {ItemId} in pending/", itemId);
 
                 // Queue for layout
-                await _queueService.SendMessageAsync(QueueNames.LayoutQueue, new LayoutQueueMessage
+                await _queueService.SendMessageAsync("layout-queue", new LayoutQueueMessage
                 {
                     BatchId = message.BatchId,
                     InvoiceJsonPath = jsonPath,

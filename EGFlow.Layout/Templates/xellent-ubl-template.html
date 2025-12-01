@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            color: #333;
+        }
+        .header {
+            background-color: #0066cc;
+            color: white;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        .info-box {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #0066cc;
+            color: white;
+        }
+        .total {
+            background-color: #0066cc;
+            color: white;
+            padding: 20px;
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 11px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Xellent Energi AB</h1>
+        <h2>Faktura</h2>
+    </div>
+
+    <div class="info-box">
+        <h3>Fakturainformation</h3>
+        <p><strong>Fakturanummer:</strong> {{invoice-number}}</p>
+        <p><strong>Fakturadatum:</strong> {{issue-date}}</p>
+        <p><strong>Förfallodatum:</strong> {{due-date}}</p>
+        <p><strong>Valuta:</strong> {{invoice-currency}}</p>
+    </div>
+
+    <div class="info-box">
+        <h3>Kunduppgifter</h3>
+        <p><strong>Namn:</strong> {{recipient-name}}</p>
+        <p><strong>Email:</strong> {{recipient-email}}</p>
+        <p><strong>Telefon:</strong> {{recipient-phone}}</p>
+    </div>
+
+    <h3>Fakturarader</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Beskrivning</th>
+                <th>Belopp</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Tjänster enligt avtal</td>
+                <td>{{data.LegalTotals.LineExtensionTotalAmount}} {{invoice-currency}}</td>
+            </tr>
+            <tr>
+                <td>Moms (25%)</td>
+                <td>{{data.TaxTotal.TaxAmounts.TaxAmount}} {{invoice-currency}}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="total">
+        <p>Totalt att betala: {{invoice-amount}} {{invoice-currency}}</p>
+    </div>
+
+    <div class="info-box">
+        <h3>Betalningsinformation</h3>
+        <p><strong>Leverantör:</strong> Xellent Energi AB</p>
+        <p><strong>Org.nr:</strong> 556507-4126</p>
+        <p><strong>Adress:</strong> Energigatan 10, 114 44 Stockholm</p>
+        <p><strong>Kontakt:</strong> support@xellent.se | +46812345678</p>
+    </div>
+
+    <div class="footer">
+        <p>Xellent Energi AB | www.xellent.se</p>
+        <p>Vid frågor kontakta oss på support@xellent.se</p>
+    </div>
+</body>
+</html>

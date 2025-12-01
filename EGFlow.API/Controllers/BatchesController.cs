@@ -14,18 +14,15 @@ public class BatchesController : ControllerBase
 {
     private readonly IBlobStorageService _blobService;
     private readonly IQueueService _queueService;
-    private readonly IBatchMetadataService _metadataService;
     private readonly ILogger<BatchesController> _logger;
 
     public BatchesController(
         IBlobStorageService blobService,
         IQueueService queueService,
-        IBatchMetadataService metadataService,
         ILogger<BatchesController> logger)
     {
         _blobService = blobService;
         _queueService = queueService;
-        _metadataService = metadataService;
         _logger = logger;
     }
 
@@ -101,7 +98,7 @@ public class BatchesController : ControllerBase
             _logger.LogInformation("Processing batch {BatchId} for organization {OrganizationId} (year: {Year})",
                 batchId, request.OrganizationId, year);
 
-            // Store original XML in blob
+            // Store original XML in blob (NEW ARCHITECTURE - no metadata)
             // Container: {organizationId}-batches-{year}
             // Path: incoming/{batchId}-original.xml
             var batchesContainer = ContainerHelper.GetBatchesContainer(request.OrganizationId, year);
@@ -114,22 +111,12 @@ public class BatchesController : ControllerBase
 
             _logger.LogInformation("Original XML saved to {Container}/{Path}", batchesContainer, xmlPath);
 
-            // Create batch metadata in metadata container
-            await _metadataService.CreateAsync(
-                batchId, 
-                request.OrganizationId, 
-                request.File.FileName, 
-                xmlPath, 
-                year);
-
-            _logger.LogInformation("Batch metadata created in {OrgId}-metadata-{Year}", request.OrganizationId, year);
-
-            // Queue for processing
-            await _queueService.SendMessageAsync(QueueNames.MapperQueue, new MapperQueueMessage
+            // Queue for processing in NEW architecture (no metadata tracking)
+            await _queueService.SendMessageAsync(QueueNames.BatchFilesQueue, new BatchFileMessage
             {
                 BatchId = batchId,
-                CustomerId = request.OrganizationId,
-                OriginalXmlPath = xmlPath,
+                OrgId = request.OrganizationId,
+                XmlBlobPath = $"{batchesContainer}/{xmlPath}",
                 Year = year
             });
 
@@ -141,9 +128,9 @@ public class BatchesController : ControllerBase
                 organizationId = request.OrganizationId,
                 fileName = request.File.FileName,
                 fileSize = request.File.Length,
-                status = "Uploaded",
+                status = "Queued",
                 uploadedAt = DateTime.UtcNow,
-                message = "Batch uploaded successfully and queued for processing"
+                message = "Batch uploaded successfully and queued for processing. No metadata tracking in new architecture."
             });
         }
         catch (Exception ex)
@@ -154,7 +141,7 @@ public class BatchesController : ControllerBase
     }
 
     /// <summary>
-    /// Get the status of a batch by its ID
+    /// Get the status of a batch by its ID (NEW ARCHITECTURE - metadata-free)
     /// </summary>
     /// <param name="batchId">The batch ID to check</param>
     /// <returns>Batch status information</returns>
@@ -165,31 +152,33 @@ public class BatchesController : ControllerBase
     {
         try
         {
-            // Batch metadata is now in {orgId}-metadata-{year}/batches/active/{batchId}.json
-            // For now, we'll need organizationId and year to find it
+            // NEW ARCHITECTURE: No metadata tracking
+            // Check if batch XML exists in storage
             if (string.IsNullOrEmpty(organizationId))
             {
                 return BadRequest(new { error = "organizationId query parameter required" });
             }
 
             var year = DateTime.UtcNow.Year;
-            var metadataContainer = ContainerHelper.GetMetadataContainer(organizationId, year);
-            var metadataPath = ContainerHelper.Paths.ActiveBatchMetadata(batchId);
+            var batchesContainer = ContainerHelper.GetBatchesContainer(organizationId, year);
+            var xmlPath = ContainerHelper.Paths.OriginalXml(batchId);
             
-            var exists = await _blobService.ExistsAsync(
-                metadataContainer,
-                metadataPath);
+            var exists = await _blobService.ExistsAsync(batchesContainer, xmlPath);
 
             if (!exists)
             {
-                return NotFound(new { error = "Batch not found" });
+                return NotFound(new { 
+                    error = "Batch not found",
+                    message = "No XML file found for this batch ID"
+                });
             }
 
             return Ok(new
             {
                 batchId,
+                organizationId,
                 status = "Processing",
-                message = "Batch status endpoint - to be implemented"
+                message = "Batch exists. Track progress by checking output blobs in documents container."
             });
         }
         catch (Exception ex)

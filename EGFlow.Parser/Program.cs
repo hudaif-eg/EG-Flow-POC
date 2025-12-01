@@ -6,12 +6,15 @@ var builder = Host.CreateApplicationBuilder(args);
 
 builder.AddServiceDefaults();
 
-
 builder.Services.AddEGFlowSharedServices();
 
+// OLD Architecture services
 builder.Services.AddSingleton<IXmlParserService, XmlParserService>();
+// builder.Services.AddHostedService<Worker>(); // OLD worker - commented out
 
-builder.Services.AddHostedService<Worker>();
+// NEW Architecture services
+builder.Services.AddSingleton<IBatchFileItemProcessor, BatchFileItemProcessor>();
+builder.Services.AddHostedService<BatchFileItemWorker>(); // NEW worker
 
 var host = builder.Build();
 host.Run();

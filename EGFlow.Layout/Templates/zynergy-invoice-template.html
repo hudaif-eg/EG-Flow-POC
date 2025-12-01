@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 40px;
+            color: #2c3e50;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .invoice-box {
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .customer-box {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background-color: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        .total-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Zynergy - Premium Power</h1>
+        <h2>Faktura</h2>
+    </div>
+
+    <div class="invoice-box">
+        <h3>Fakturainformation</h3>
+        <p><strong>Fakturanummer:</strong> {{invoice-number}}</p>
+        <p><strong>Fakturadatum:</strong> {{issue-date}}</p>
+        <p><strong>Förfallodatum:</strong> {{due-date}}</p>
+        <p><strong>Valuta:</strong> {{invoice-currency}}</p>
+    </div>
+
+    <div class="customer-box">
+        <h3>Kunduppgifter</h3>
+        <p><strong>Namn:</strong> {{recipient-name}}</p>
+        <p><strong>Adress:</strong> {{data.InvoiceAddress.Street}} {{data.InvoiceAddress.HouseNumber}}</p>
+        <p><strong>Postnummer:</strong> {{data.InvoiceAddress.PostalCode}} {{data.InvoiceAddress.City}}</p>
+        <p><strong>Land:</strong> {{data.InvoiceAddress.Country}}</p>
+        <p><strong>Email:</strong> {{recipient-email}}</p>
+        <p><strong>Telefon:</strong> {{recipient-phone}}</p>
+        <p><strong>Personnummer:</strong> {{data.Customer.SocialSecurityNo_SE}}</p>
+    </div>
+
+    <h3>Specifikation</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Beskrivning</th>
+                <th>Period</th>
+                <th>Antal</th>
+                <th>Pris</th>
+                <th>Summa</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each data.InvoiceBasisLayouts.InvoiceLayout.InvoiceRows.Group.Rows.Row}}
+            <tr>
+                <td>{{Column.[0]}}</td>
+                <td>{{Column.[1]}}</td>
+                <td>{{Column.[2]}}</td>
+                <td>{{Column.[3]}} SEK</td>
+                <td>{{Column.[4]}} SEK</td>
+            </tr>
+            {{/each}}
+            <tr>
+                <td colspan="4" style="text-align: right;"><strong>Moms (25%):</strong></td>
+                <td><strong>{{data.InvoiceData.VATTotalVATAmount}} SEK</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="total-box">
+        <p>Totalt att betala: {{invoice-amount}} {{invoice-currency}}</p>
+    </div>
+
+    <div class="footer">
+        <p>Zynergy Premium Power | support@zynergy.se</p>
+        <p>Tack för att du valde Zynergy!</p>
+    </div>
+</body>
+</html>
